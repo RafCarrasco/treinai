@@ -2,8 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:treinai/features/admin/exercises_admin_page.dart';
 import 'package:treinai/features/admin/plans_admin_page.dart';
 import 'package:treinai/features/admin/workouts_admin_page.dart';
-import 'package:treinai/features/auth/login_page.dart';
-import 'package:treinai/features/auth/register_page.dart';
+import 'package:treinai/features/auth/auth_page.dart';
 import 'package:treinai/features/dashboard/dashboard_page.dart';
 import 'package:treinai/features/history/history_page.dart';
 import 'package:treinai/features/profile/profile_page.dart';
@@ -18,28 +17,32 @@ GoRouter buildRouter(AuthState auth) {
     redirect: (ctx, state) {
       final isReady = auth.isReady;
       if (!isReady) return null;
+
       final user = auth.user;
       final role = auth.role;
-      final loggingIn = state.matchedLocation.startsWith('/auth');
+      final atAuth = state.matchedLocation.startsWith('/auth');
 
-      if (user == null) {
-        return loggingIn ? null : '/auth';
-      }
-      if (loggingIn) {
-        return role == 'trainer' ? '/admin/workouts' : '/dashboard';
-      }
+      // não logado -> força /auth
+      if (user == null) return atAuth ? null : '/auth';
+
+      // logado e na tela /auth -> joga para destino por role
+      if (atAuth) return role == 'trainer' ? '/admin/workouts' : '/dashboard';
+
+      // protege /admin
       if (state.matchedLocation.startsWith('/admin') && role != 'trainer') {
         return '/dashboard';
       }
       return null;
     },
     routes: [
+      // /auth com query param ?tab=signup para abrir a aba de cadastro
       GoRoute(
         path: '/auth',
-        builder: (_, __) => const LoginPage(),
-        routes: [
-          GoRoute(path: 'register', builder: (_, __) => const RegisterPage()),
-        ],
+        builder: (_, state) {
+          final t = state.uri.queryParameters['tab'];
+          final initial = (t == 'signup') ? AuthTab.signup : AuthTab.login;
+          return AuthPage(initialTab: initial);
+        },
       ),
       GoRoute(path: '/dashboard', builder: (_, __) => const DashboardPage()),
       GoRoute(
@@ -50,15 +53,10 @@ GoRouter buildRouter(AuthState auth) {
       GoRoute(path: '/profile', builder: (_, __) => const ProfilePage()),
 
       // Admin
-      GoRoute(
-        path: '/admin/exercises',
-        builder: (_, __) => const ExercisesAdminPage(),
-      ),
-      GoRoute(
-        path: '/admin/workouts',
-        builder: (_, __) => const WorkoutsAdminPage(),
-      ),
-      GoRoute(path: '/admin/plans', builder: (_, __) => const PlansAdminPage()),
+      GoRoute(path: '/admin/exercises', builder: (_, __) => const ExercisesAdminPage()),
+      GoRoute(path: '/admin/workouts',  builder: (_, __) => const WorkoutsAdminPage()),
+      GoRoute(path: '/admin/plans',     builder: (_, __) => const PlansAdminPage()),
     ],
   );
 }
+

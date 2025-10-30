@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:treinai/design/theme.dart';
 import 'firebase_options.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/theme_controller.dart';
@@ -37,9 +38,9 @@ class TreinaiApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Treinaí',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: theme.mode,
+      theme: buildLightTheme(),
+      darkTheme: buildDarkTheme(),
+      themeMode: ThemeMode.dark,
       routerConfig: router,
     );
   }
