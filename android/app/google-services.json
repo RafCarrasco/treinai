@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "43266354169",
+    "project_id": "treinai-249f8",
+    "storage_bucket": "treinai-249f8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:43266354169:android:1eb75ebacc1af88af36b28",
+        "android_client_info": {
+          "package_name": "com.example.treinai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuujUZNmiCj7TkzIuBkBmfkgz0WufSKqU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
